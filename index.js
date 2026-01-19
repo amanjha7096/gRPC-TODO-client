@@ -12,15 +12,15 @@ const packageDefinition = protoLoader.loadSync("todo.proto", {
 const todosProto = grpc.loadPackageDefinition(packageDefinition); //loading package definition into grpc object
 
 // creating grpc client
-const client=new todosProto.TodoService('localhost:50051',grpc.credentials.createInsecure());
+const client = new todosProto.TodoService('localhost:50051', grpc.credentials.createInsecure());
 
 //calling listTodos rpc
-client.listTodos({},(err,response)=>{
-    if(!err){
-        console.log('Todo List:',response);
-    }else{
+client.listTodos({}, (err, response) => {
+    if (!err) {
+        console.log('Todo List:', response);
+    } else {
         console.error(err);
-    }   
+    }
 });
 
 // //calling createTodo rpc
@@ -36,3 +36,13 @@ client.listTodos({},(err,response)=>{
 //         console.error(err);
 //     }
 // });
+
+// calling getTodo rpc
+let todoRequest = { id: '3' };
+client.getTodo(todoRequest, (err, response) => {
+    if (!err) {
+        console.log('Fetched Todo:', response);
+    } else {
+        console.error(err);
+    }
+});
